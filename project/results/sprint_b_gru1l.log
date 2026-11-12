@@ -1,0 +1,12 @@
+[GRU-1L] L= 64 seed=42 time= 77.2s val=141.65 test@64=135.16
+[GRU-1L] L= 64 seed=43 time= 69.4s val=142.20 test@64=135.96
+[GRU-1L] L= 64 seed=44 time= 51.5s val=142.03 test@64=135.30
+[GRU-1L] L=256 seed=42 time=109.1s val=141.28 test@256=135.18
+[GRU-1L] L=256 seed=43 time=106.9s val=141.97 test@256=136.00
+[GRU-1L] L=256 seed=44 time=112.3s val=141.13 test@256=135.28
+[GRU-1L] L=128 seed=42 time= 58.3s val=140.61 test@128=134.76
+[GRU-1L] L=128 seed=43 time= 57.5s val=142.09 test@128=135.35
+[GRU-1L] L=128 seed=44 time= 60.8s val=140.31 test@128=134.16
+[GRU-1L] L=512 seed=42 time=182.6s val=143.36 test@512=136.72
+[GRU-1L] L=512 seed=43 time=164.0s val=144.20 test@512=137.47
+[GRU-1L] L=512 seed=44 time=150.0s val=143.99 test@512=137.93

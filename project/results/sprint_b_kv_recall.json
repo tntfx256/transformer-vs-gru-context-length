@@ -1,0 +1,115 @@
+{
+  "task": "associative_kv_recall",
+  "runs": [
+    {
+      "arch": "gru_1l",
+      "seed": 42,
+      "train_len": 64,
+      "n_pairs": 6,
+      "n_queries": 4,
+      "steps": 1200,
+      "params": {
+        "total_params": 1645952,
+        "non_embedding_params": 1580416,
+        "embedding_params": 65536
+      },
+      "train_time_sec": 46.82,
+      "best_val_acc": 0.249,
+      "eval_acc_by_len": {
+        "32": 0.2451,
+        "64": 0.2461,
+        "128": 0.2441,
+        "256": 0.251,
+        "512": 0.2388
+      }
+    },
+    {
+      "arch": "gru_2l",
+      "seed": 42,
+      "train_len": 64,
+      "n_pairs": 6,
+      "n_queries": 4,
+      "steps": 1200,
+      "params": {
+        "total_params": 1643469,
+        "non_embedding_params": 1577933,
+        "embedding_params": 65536
+      },
+      "train_time_sec": 79.52,
+      "best_val_acc": 0.1758,
+      "eval_acc_by_len": {
+        "32": 0.1567,
+        "64": 0.1553,
+        "128": 0.1484,
+        "256": 0.1421,
+        "512": 0.1196
+      }
+    },
+    {
+      "arch": "tf_sin",
+      "seed": 42,
+      "train_len": 64,
+      "n_pairs": 6,
+      "n_queries": 4,
+      "steps": 1200,
+      "params": {
+        "total_params": 1645568,
+        "non_embedding_params": 1580032,
+        "embedding_params": 65536
+      },
+      "train_time_sec": 23.54,
+      "best_val_acc": 0.4521,
+      "eval_acc_by_len": {
+        "32": 0.2432,
+        "64": 0.4429,
+        "128": 0.2671,
+        "256": 0.2109,
+        "512": 0.1968
+      }
+    },
+    {
+      "arch": "tf_alibi",
+      "seed": 42,
+      "train_len": 64,
+      "n_pairs": 6,
+      "n_queries": 4,
+      "steps": 1200,
+      "params": {
+        "total_params": 1645568,
+        "non_embedding_params": 1580032,
+        "embedding_params": 65536
+      },
+      "train_time_sec": 26.34,
+      "best_val_acc": 0.2432,
+      "eval_acc_by_len": {
+        "32": 0.2412,
+        "64": 0.2305,
+        "128": 0.2456,
+        "256": 0.2329,
+        "512": 0.2412
+      }
+    },
+    {
+      "arch": "tf_nope",
+      "seed": 42,
+      "train_len": 64,
+      "n_pairs": 6,
+      "n_queries": 4,
+      "steps": 1200,
+      "params": {
+        "total_params": 1645568,
+        "non_embedding_params": 1580032,
+        "embedding_params": 65536
+      },
+      "train_time_sec": 25.81,
+      "best_val_acc": 0.2266,
+      "eval_acc_by_len": {
+        "32": 0.1963,
+        "64": 0.2012,
+        "128": 0.2041,
+        "256": 0.2007,
+        "512": 0.2041
+      }
+    }
+  ]
+}

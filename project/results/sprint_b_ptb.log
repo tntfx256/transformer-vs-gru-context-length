@@ -1,0 +1,48 @@
+[PTB-CS] gru_2l   L= 64 seed=42 time= 80.3s val=165.25 test@64=157.13 test@512=154.04
+[PTB-CS] gru_2l   L= 64 seed=43 time= 69.3s val=164.52 test@64=156.60 test@512=153.38
+[PTB-CS] gru_2l   L= 64 seed=44 time= 79.5s val=165.88 test@64=157.64 test@512=154.52
+[PTB-CS] tf_sin   L= 64 seed=42 time= 42.8s val=167.00 test@64=158.27 test@512=254.06
+[PTB-CS] tf_sin   L= 64 seed=43 time= 39.9s val=167.77 test@64=158.97 test@512=232.11
+[PTB-CS] tf_sin   L= 64 seed=44 time= 39.8s val=169.30 test@64=160.45 test@512=265.15
+[PTB-CS] tf_alibi L= 64 seed=42 time= 35.4s val=147.92 test@64=140.55 test@512=137.24
+[PTB-CS] tf_alibi L= 64 seed=43 time= 34.4s val=147.56 test@64=140.58 test@512=137.21
+[PTB-CS] tf_alibi L= 64 seed=44 time= 32.3s val=147.51 test@64=140.38 test@512=136.95
+[PTB-CS] tf_nope  L= 64 seed=42 time= 32.5s val=168.68 test@64=160.28 test@512=173.28
+[PTB-CS] tf_nope  L= 64 seed=43 time= 33.1s val=168.34 test@64=159.59 test@512=172.39
+[PTB-CS] tf_nope  L= 64 seed=44 time= 35.2s val=167.34 test@64=158.76 test@512=171.30
+[PTB-CS] gru_2l   L=128 seed=42 time= 80.4s val=164.91 test@128=157.11 test@512=155.40
+[PTB-CS] gru_2l   L=128 seed=43 time= 77.3s val=164.83 test@128=157.37 test@512=155.63
+[PTB-CS] gru_2l   L=128 seed=44 time= 79.7s val=165.04 test@128=156.75 test@512=154.95
+[PTB-CS] tf_sin   L=128 seed=42 time= 40.2s val=175.55 test@128=166.73 test@512=214.87
+[PTB-CS] tf_sin   L=128 seed=43 time= 37.8s val=176.53 test@128=168.20 test@512=211.89
+[PTB-CS] tf_sin   L=128 seed=44 time= 34.7s val=174.52 test@128=165.90 test@512=226.32
+[PTB-CS] tf_alibi L=128 seed=42 time= 34.9s val=144.82 test@128=137.58 test@512=135.59
+[PTB-CS] tf_alibi L=128 seed=43 time= 33.7s val=143.57 test@128=136.57 test@512=134.73
+[PTB-CS] tf_alibi L=128 seed=44 time= 40.4s val=143.41 test@128=136.95 test@512=134.85
+[PTB-CS] tf_nope  L=128 seed=42 time= 39.6s val=171.54 test@128=162.47 test@512=170.25
+[PTB-CS] tf_nope  L=128 seed=43 time= 38.2s val=171.68 test@128=162.59 test@512=169.97
+[PTB-CS] tf_nope  L=128 seed=44 time= 40.3s val=171.88 test@128=163.17 test@512=170.67
+[PTB-CS] gru_2l   L=256 seed=42 time=147.8s val=167.20 test@256=159.46 test@512=158.65
+[PTB-CS] gru_2l   L=256 seed=43 time=144.7s val=166.45 test@256=158.69 test@512=157.91
+[PTB-CS] gru_2l   L=256 seed=44 time=140.7s val=168.02 test@256=159.68 test@512=158.88
+[PTB-CS] tf_sin   L=256 seed=42 time= 30.9s val=186.28 test@256=177.77 test@512=197.31
+[PTB-CS] tf_sin   L=256 seed=43 time= 30.8s val=191.02 test@256=181.47 test@512=201.47
+[PTB-CS] tf_sin   L=256 seed=44 time= 31.4s val=189.18 test@256=180.07 test@512=203.23
+[PTB-CS] tf_alibi L=256 seed=42 time= 33.2s val=142.63 test@256=136.10 test@512=135.21
+[PTB-CS] tf_alibi L=256 seed=43 time= 34.7s val=142.73 test@256=136.11 test@512=135.17
+[PTB-CS] tf_alibi L=256 seed=44 time= 43.5s val=143.42 test@256=136.06 test@512=135.10
+[PTB-CS] tf_nope  L=256 seed=42 time= 41.1s val=176.79 test@256=167.33 test@512=170.47
+[PTB-CS] tf_nope  L=256 seed=43 time= 40.9s val=177.46 test@256=167.37 test@512=170.69
+[PTB-CS] tf_nope  L=256 seed=44 time= 41.1s val=177.26 test@256=167.06 test@512=170.44
+[PTB-CS] gru_2l   L=512 seed=42 time=267.8s val=170.19 test@512=161.93 test@512=161.93
+[PTB-CS] gru_2l   L=512 seed=43 time=276.8s val=168.92 test@512=160.89 test@512=160.89
+[PTB-CS] gru_2l   L=512 seed=44 time=262.5s val=171.94 test@512=162.88 test@512=162.88
+[PTB-CS] tf_sin   L=512 seed=42 time= 35.5s val=205.13 test@512=194.65 test@512=194.65
+[PTB-CS] tf_sin   L=512 seed=43 time= 37.4s val=207.88 test@512=197.54 test@512=197.54
+[PTB-CS] tf_sin   L=512 seed=44 time= 38.9s val=206.79 test@512=195.68 test@512=195.68
+[PTB-CS] tf_alibi L=512 seed=42 time= 47.2s val=142.32 test@512=135.92 test@512=135.92
+[PTB-CS] tf_alibi L=512 seed=43 time= 49.9s val=142.02 test@512=135.21 test@512=135.21
+[PTB-CS] tf_alibi L=512 seed=44 time= 64.1s val=143.49 test@512=136.63 test@512=136.63
+[PTB-CS] tf_nope  L=512 seed=42 time= 50.1s val=182.99 test@512=172.66 test@512=172.66
+[PTB-CS] tf_nope  L=512 seed=43 time= 50.5s val=182.42 test@512=171.30 test@512=171.30
+[PTB-CS] tf_nope  L=512 seed=44 time= 54.0s val=182.99 test@512=172.26 test@512=172.26

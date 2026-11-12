@@ -1,0 +1,30 @@
+@page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+html { font-family: Charter, "Bitstream Charter", Georgia, serif; font-size: 10.5pt; line-height: 1.38; color: #111; }
+body { margin: 0; max-width: none; }
+header#title-block-header { text-align: center; margin-bottom: 1.2em; }
+h1.title { font-size: 16pt; line-height: 1.25; margin: 0 0 0.4em; }
+p.subtitle { font-size: 11pt; margin: 0 0 0.4em; }
+p.author, p.date { font-size: 10pt; margin: 0.15em 0; }
+h2 { font-size: 12.5pt; margin: 1.1em 0 0.35em; break-after: avoid; }
+h3 { font-size: 11pt; margin: 0.9em 0 0.3em; break-after: avoid; }
+p { margin: 0 0 0.55em; text-align: justify; hyphens: auto; }
+ul, ol { margin: 0 0 0.55em; padding-left: 1.4em; }
+li { margin-bottom: 0.2em; }
+table { border-collapse: collapse; margin: 0.4em auto 0.9em; font-size: 9.2pt; break-inside: avoid; }
+th, td { padding: 2px 8px; }
+thead th { border-top: 1.2px solid #000; border-bottom: 0.8px solid #000; }
+tbody tr:last-child td { border-bottom: 1.2px solid #000; }
+td { font-variant-numeric: tabular-nums; }
+figure { margin: 0.6em 0 0.9em; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 9pt; text-align: left; margin-top: 0.3em; }
+figcaption::before { content: ""; }
+code { font-family: Menlo, monospace; font-size: 8.8pt; }
+math { font-size: 1.02em; }
+#refs, section.references p, h2#references ~ p { font-size: 9pt; text-align: left; }
+h2#references ~ p { margin-bottom: 0.3em; padding-left: 2em; text-indent: -2em; }
+body { counter-reset: fig; }
+figure { counter-increment: fig; }
+figcaption::before { content: "Figure " counter(fig) ". "; font-weight: bold; }
+caption { caption-side: top; font-size: 9.5pt; text-align: left; margin-bottom: 0.3em; }
+td { white-space: nowrap; }

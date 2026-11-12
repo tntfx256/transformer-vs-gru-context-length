@@ -1,0 +1,15 @@
+# Private working notes and early proposals
+/notes/
+/assignments/project-proposal.md
+/assignments/sprint-a-proposal.md
+
+# Environment, data, builds
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+project/data/
+node_modules/
+presentation/dist/
+presentation/out/
+*.tsbuildinfo

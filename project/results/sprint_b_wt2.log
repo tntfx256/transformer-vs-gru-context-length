@@ -1,0 +1,30 @@
+[WT2-CS] gru_2l   L= 64 seed=42 time= 63.9s val=118.75 test@64=109.59 test@512=106.82
+[WT2-CS] gru_2l   L= 64 seed=43 time= 68.4s val=119.77 test@64=110.89 test@512=108.06
+[WT2-CS] gru_2l   L= 64 seed=44 time= 67.4s val=119.85 test@64=111.13 test@512=108.26
+[WT2-CS] gru_1l   L= 64 seed=42 time= 48.9s val=108.99 test@64=100.91 test@512= 98.09
+[WT2-CS] gru_1l   L= 64 seed=43 time= 49.1s val=108.40 test@64=100.38 test@512= 97.52
+[WT2-CS] gru_1l   L= 64 seed=44 time= 56.7s val=108.24 test@64=100.10 test@512= 97.31
+[WT2-CS] tf_sin   L= 64 seed=42 time= 40.4s val=124.99 test@64=114.78 test@512=172.50
+[WT2-CS] tf_sin   L= 64 seed=43 time= 40.9s val=124.89 test@64=114.71 test@512=154.44
+[WT2-CS] tf_sin   L= 64 seed=44 time= 41.8s val=124.56 test@64=114.77 test@512=163.23
+[WT2-CS] tf_alibi L= 64 seed=42 time= 40.4s val=110.27 test@64=101.54 test@512= 98.81
+[WT2-CS] tf_alibi L= 64 seed=43 time= 40.6s val=110.88 test@64=101.91 test@512= 99.02
+[WT2-CS] tf_alibi L= 64 seed=44 time= 45.5s val=110.35 test@64=101.62 test@512= 98.69
+[WT2-CS] tf_nope  L= 64 seed=42 time= 39.0s val=123.86 test@64=113.77 test@512=123.25
+[WT2-CS] tf_nope  L= 64 seed=43 time= 40.8s val=124.12 test@64=113.80 test@512=123.70
+[WT2-CS] tf_nope  L= 64 seed=44 time= 40.5s val=124.39 test@64=114.51 test@512=125.16
+[WT2-CS] gru_2l   L=256 seed=42 time=181.0s val=119.59 test@256=110.60 test@512=110.04
+[WT2-CS] gru_2l   L=256 seed=43 time=153.6s val=118.75 test@256=109.48 test@512=108.91
+[WT2-CS] gru_2l   L=256 seed=44 time=184.5s val=120.88 test@256=112.30 test@512=111.73
+[WT2-CS] gru_1l   L=256 seed=42 time=118.5s val=108.50 test@256=100.22 test@512= 99.69
+[WT2-CS] gru_1l   L=256 seed=43 time=114.0s val=108.45 test@256=100.20 test@512= 99.64
+[WT2-CS] gru_1l   L=256 seed=44 time=105.5s val=108.50 test@256=100.07 test@512= 99.52
+[WT2-CS] tf_sin   L=256 seed=42 time= 40.8s val=142.31 test@256=130.63 test@512=142.51
+[WT2-CS] tf_sin   L=256 seed=43 time= 35.2s val=139.93 test@256=128.52 test@512=140.73
+[WT2-CS] tf_sin   L=256 seed=44 time= 39.6s val=136.76 test@256=125.30 test@512=138.22
+[WT2-CS] tf_alibi L=256 seed=42 time= 43.6s val=107.14 test@256= 98.61 test@512= 97.93
+[WT2-CS] tf_alibi L=256 seed=43 time= 41.6s val=108.23 test@256= 99.50 test@512= 98.81
+[WT2-CS] tf_alibi L=256 seed=44 time= 38.7s val=106.02 test@256= 97.71 test@512= 97.02
+[WT2-CS] tf_nope  L=256 seed=42 time= 39.2s val=128.99 test@256=118.27 test@512=120.00
+[WT2-CS] tf_nope  L=256 seed=43 time= 39.2s val=130.23 test@256=119.68 test@512=121.53
+[WT2-CS] tf_nope  L=256 seed=44 time= 39.1s val=129.64 test@256=119.23 test@512=120.91

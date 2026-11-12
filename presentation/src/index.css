@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Fonts are the ones installed on this Mac: Exo 2 (headings) and IBM Plex Sans Condensed (body).
+   Nothing is downloaded or bundled. The PDF embeds them, so it reads the same anywhere; the HTML
+   file needs them installed where it is opened. `pnpm check` fails when either is missing or when
+   a letter falls to another font. Plex also has Greek, Cyrillic, arrows and maths signs; headings
+   fall back to it for those. */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Exo 2", "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: Menlo, "SFMono-Regular", Consolas, monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-callout: var(--callout);
+  --color-stripe: var(--stripe);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* Palette: slate + sky. Change --primary (both themes) to re-brand a deck. */
+:root {
+  --radius: 0.75rem;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --foreground: #0f172a;
+  --card: #f1f5f9;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0284c7;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+  --muted: #e2e8f0;
+  --muted-foreground: #475569;
+  --accent: #e2e8f0;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --border: #cbd5e1;
+  --input: #cbd5e1;
+  --ring: #0284c7;
+  --callout: rgb(2 132 199 / 0.08);
+  --stripe: #f8fafc;
+  --chart-1: #16a34a;
+  --chart-2: #dc2626;
+  --chart-3: #0284c7;
+  --chart-4: #d97706;
+  --chart-5: #7c3aed;
+}
+
+.dark {
+  --background: #0a0e17;
+  --surface: #111827;
+  --foreground: #f1f5f9;
+  --card: #182234;
+  --card-foreground: #f1f5f9;
+  --popover: #182234;
+  --popover-foreground: #f1f5f9;
+  --primary: #38bdf8;
+  --primary-foreground: #0a0e17;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --destructive: #f87171;
+  --border: #26354a;
+  --input: #26354a;
+  --ring: #38bdf8;
+  --callout: rgb(56 189 248 / 0.08);
+  --stripe: #141c2c;
+  --chart-1: #22c55e;
+  --chart-2: #ef4444;
+  --chart-3: #38bdf8;
+  --chart-4: #f59e0b;
+  --chart-5: #a78bfa;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+  body {
+    @apply bg-background font-sans font-light text-foreground antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  strong,
+  b {
+    @apply font-bold text-foreground;
+  }
+}
+
+/* Every slide is a fixed 1600 x 900 canvas; the deck scales it to the window. */
+@page {
+  size: 1600px 900px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    height: auto;
+    overflow: visible;
+    background: var(--surface);
+  }
+}

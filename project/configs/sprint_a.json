@@ -1,0 +1,89 @@
+{
+  "project_title": "How Does Context Length Affect a Compact Transformer Relative to a GRU Language Model at Matched Parameter Count?",
+  "course": "Advanced Artificial Intelligence (3000004032, Group 1)",
+  "d2l_edition": "1.0.3 (PyTorch track)",
+  "d2l_sections": [
+    "9.3 Language Models",
+    "9.7 Backpropagation Through Time",
+    "10.2 Gated Recurrent Units (GRU)",
+    "11.5 Multi-Head Attention",
+    "11.6 Self-Attention and Positional Encoding",
+    "11.7 The Transformer Architecture"
+  ],
+  "primary_extension_paper": "Press, Smith, & Lewis (ICLR 2022, arXiv:2108.12409) — Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+  "datasets": {
+    "primary": {
+      "name": "Word Penn Treebank (PTB, Mikolov/Zaremba split)",
+      "train_tokens": 887521,
+      "valid_tokens": 70390,
+      "test_tokens": 78669,
+      "vocab_size": 10000
+    },
+    "secondary": {
+      "name": "WikiText-2 (Merity et al., 2016)",
+      "licence": "CC BY-SA 3.0",
+      "train_tokens": 2051910,
+      "valid_tokens": 213886,
+      "test_tokens": 241211,
+      "vocab_size": 10000
+    }
+  },
+  "parameter_matching": {
+    "vocab_size": 10000,
+    "tie_weights": true,
+    "models": {
+      "tf_sin": {
+        "d_model": 256,
+        "n_heads": 4,
+        "n_layers": 2,
+        "d_ff": 1024,
+        "pos_encoding": "sinusoidal",
+        "total_params": 4140032,
+        "non_embedding_params": 1580032
+      },
+      "tf_alibi": {
+        "d_model": 256,
+        "n_heads": 4,
+        "n_layers": 2,
+        "d_ff": 1024,
+        "pos_encoding": "alibi",
+        "total_params": 4140032,
+        "non_embedding_params": 1580032
+      },
+      "tf_nope": {
+        "d_model": 256,
+        "n_heads": 4,
+        "n_layers": 2,
+        "d_ff": 1024,
+        "pos_encoding": "nope",
+        "total_params": 4140032,
+        "non_embedding_params": 1580032
+      },
+      "gru_2l": {
+        "d_embed": 256,
+        "d_hidden": 365,
+        "n_layers": 2,
+        "total_params": 4137933,
+        "non_embedding_params": 1577933
+      },
+      "gru_1l": {
+        "d_embed": 256,
+        "d_hidden": 574,
+        "n_layers": 1,
+        "total_params": 4140416,
+        "non_embedding_params": 1580416
+      }
+    }
+  },
+  "sprint_a_protocol": {
+    "train_lengths": [64, 128, 256],
+    "eval_lengths": [64, 128, 256, 512, 1024],
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "dropout": 0.2,
+    "grad_clip": 1.0,
+    "epochs_sprint_a": 5,
+    "seeds_sprint_b": [42, 1337, 2026]
+  }
+}
