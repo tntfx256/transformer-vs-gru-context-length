@@ -73,6 +73,20 @@ class CausalSelfAttention(nn.Module):
         if pos_encoding == "alibi":
             slopes = get_alibi_slopes(n_heads).view(1, n_heads, 1, 1)
             self.register_buffer("alibi_slopes", slopes, persistent=False)
+        if pos_encoding == "rope":
+            # Rotary position embedding (Su et al., 2021/2024), base 10000, applied to q and k of every head.
+            inv_freq = 1.0 / (10000.0 ** (torch.arange(0, self.head_dim, 2, dtype=torch.float32) / self.head_dim))
+            self.register_buffer("rope_inv_freq", inv_freq, persistent=False)
+
+    def _rotate(self, x: torch.Tensor) -> torch.Tensor:
+        # x: (B, H, T, Dh); rotate consecutive pairs (2i, 2i+1) by angle pos * inv_freq[i]
+        T = x.size(2)
+        pos = torch.arange(T, device=x.device, dtype=torch.float32)
+        ang = torch.outer(pos, self.rope_inv_freq)  # (T, Dh/2)
+        cos, sin = ang.cos().to(x.dtype), ang.sin().to(x.dtype)
+        x1, x2 = x[..., 0::2], x[..., 1::2]
+        out = torch.stack((x1 * cos - x2 * sin, x1 * sin + x2 * cos), dim=-1)
+        return out.flatten(-2)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         B, T, D = x.shape
@@ -81,6 +95,8 @@ class CausalSelfAttention(nn.Module):
         q = q.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)  # (B, H, T, Dh)
         k = k.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
         v = v.view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        if self.pos_encoding == "rope":
+            q, k = self._rotate(q), self._rotate(k)
 
         scores = torch.matmul(q, k.transpose(-2, -1)) / math.sqrt(self.head_dim)  # (B, H, T, T)
 
@@ -134,7 +150,7 @@ class TransformerDecoderBlock(nn.Module):
 class CompactTransformerLM(nn.Module):
     """
     Compact causal Transformer language model (D2L Section 11.7) with weight tying.
-    Supports pos_encoding in {'sinusoidal', 'alibi', 'nope'}.
+    Supports pos_encoding in {'sinusoidal', 'alibi', 'nope', 'rope'}.
     """
 
     def __init__(
@@ -149,7 +165,7 @@ class CompactTransformerLM(nn.Module):
         tie_weights: bool = True,
     ):
         super().__init__()
-        assert pos_encoding in {"sinusoidal", "alibi", "nope"}
+        assert pos_encoding in {"sinusoidal", "alibi", "nope", "rope"}
         self.vocab_size = vocab_size
         self.d_model = d_model
         self.pos_encoding_type = pos_encoding
@@ -207,8 +223,11 @@ class CompactGRULM(nn.Module):
         n_layers: int = 2,
         dropout: float = 0.1,
         tie_weights: bool = True,
+        inter_layer_dropout: float | None = None,
     ):
         super().__init__()
+        if inter_layer_dropout is None:
+            inter_layer_dropout = dropout
         self.vocab_size = vocab_size
         self.d_embed = d_embed
         self.d_hidden = d_hidden
@@ -220,7 +239,7 @@ class CompactGRULM(nn.Module):
             input_size=d_embed,
             hidden_size=d_hidden,
             num_layers=n_layers,
-            dropout=dropout if n_layers > 1 else 0.0,
+            dropout=inter_layer_dropout if n_layers > 1 else 0.0,
             batch_first=True,
         )
         self.out_proj = nn.Linear(d_hidden, d_embed) if d_hidden != d_embed else nn.Identity()

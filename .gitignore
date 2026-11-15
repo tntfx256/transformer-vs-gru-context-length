@@ -13,3 +13,4 @@ node_modules/
 presentation/dist/
 presentation/out/
 *.tsbuildinfo
+project/checkpoints/
