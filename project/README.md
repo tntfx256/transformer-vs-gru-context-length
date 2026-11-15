@@ -116,3 +116,19 @@ cd src
 The talk is built in `presentation/` with `pnpm build` (single offline HTML in `dist/`) and `pnpm pdf` (dark and light PDFs in `out/`).
 
 A part skips runs already in its JSON file, so an interrupted part can be restarted. Logs of each part are in `results/sprint_b_*.log`. `--part kv` (a key-value recall probe, `results/sprint_b_kv_recall.json`) was found invalid in review and is not used in the report.
+
+---
+
+## 6. Additional experiments
+
+Added after the course report: training to convergence, a learning-rate × dropout sweep, a GRU-2L control without inter-layer dropout (`gru_2l_nd`), RoPE (`tf_rope`), per-position loss over 1,024-token windows, and WikiText-103 with a 9,998-entry byte-level BPE vocabulary. Extra packages (`scipy`, `tokenizers`, `pyarrow`) are in `requirements.txt`. Run from `project/`:
+
+```bash
+.venv/bin/python src/prepare_wt103.py          # download WikiText-103 (raw) from Hugging Face, train BPE-9,998 -> data/wt103_bpe/
+.venv/bin/python -u src/run_strengthen.py sweep  # PTB, L=128, seed 42: lr {3e-4,1e-3,3e-3} x dropout {0.2,0.4}, 7 models -> results/strengthen_sweep_ptb.json
+.venv/bin/python -u src/run_strengthen.py ptb    # PTB, L in {64,256}, seeds 43-45, selected setting per model -> results/strengthen_ptb.json, checkpoints/
+.venv/bin/python -u src/run_strengthen.py wt103 --archs gru_2l gru_1l tf_sin tf_alibi tf_rope  # 6,000 steps -> results/strengthen_wt103.json
+.venv/bin/python src/analyze_strengthen.py     # -> ../paper/data/strengthen_summary.json, strengthen_tables.md, ../paper/figures/s_*.png
+```
+
+Training to convergence: 200 warm-up steps, then a constant learning rate halved whenever validation perplexity (every 250 steps) does not improve; stop after 3 checks without improvement or at 12,000 steps; the best checkpoint is evaluated. Each part skips runs already in its JSON file. Logs: `results/strengthen_*.log`.
