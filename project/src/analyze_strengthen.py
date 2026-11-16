@@ -126,17 +126,17 @@ def tables(summ, sweep, old):
     T = []
     if sweep:
         T.append("### Learning-rate and dropout sweep (PTB, L=128, seed 42; best validation perplexity)\n")
-        T.append("| Model | " + " | ".join(f"lr {lr:g}, do {do}" for do in (0.2, 0.4) for lr in (3e-4, 1e-3, 3e-3)) + " | Selected |")
-        T.append("|---|" + "---:|" * 7)
+        grid = sorted({(r["dropout"], r["lr"]) for r in sweep})
+        T.append("| Model | " + " | ".join(f"lr {lr:g}, do {do}" for do, lr in grid) + " | Selected |")
+        T.append("|---|" + "---:|" * (len(grid) + 1))
         for a in ARCHS:
-            rs = {(r["lr"], r["dropout"]): r for r in sweep if r["arch"] == a}
+            rs = {(r["dropout"], r["lr"]): r for r in sweep if r["arch"] == a}
             if not rs:
                 continue
             best = min(rs.values(), key=lambda r: r["best_val_ppl"])
-            cells = [f"{rs[(lr, do)]['best_val_ppl']:.1f} ({rs[(lr, do)]['best_step']})" if (lr, do) in rs else "—"
-                     for do in (0.2, 0.4) for lr in (3e-4, 1e-3, 3e-3)]
+            cells = [(f"{rs[k]['best_val_ppl']:.1f}" + ("*" if rs[k]["stop_reason"] != "plateau" else "")) if k in rs else "—" for k in grid]
             T.append(f"| {SHORT[a]} | " + " | ".join(cells) + f" | lr {best['lr']:g}, do {best['dropout']} |")
-        T.append("\nCell: best validation perplexity (step at which it was reached).\n")
+        T.append("\nCell: best validation perplexity; * = stopped at the step limit or diverged, not at a plateau; — = not run.\n")
     for name, s in summ.items():
         lens = sorted({int(k.split("|")[1]) for k in s["test_ppl"]})
         T.append(f"### {name}: test perplexity (mean ± SD over 3 seeds), converged runs\n")
@@ -233,8 +233,12 @@ def main():
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
     sweep = load("strengthen_sweep_ptb.json")
     summ = {}
+    # selected setting per model = lowest sweep validation perplexity; PTB runs at an earlier selection are ignored
+    sel = {a: min((r for r in sweep if r["arch"] == a), key=lambda r: r["best_val_ppl"]) for a in {r["arch"] for r in sweep}}
     for name, f in (("PTB", "strengthen_ptb.json"), ("WikiText-103 (BPE)", "strengthen_wt103.json")):
         runs = load(f)
+        if name == "PTB" and sel:
+            runs = [r for r in runs if (r["lr"], r["dropout"]) == (sel[r["arch"]]["lr"], sel[r["arch"]]["dropout"])]
         if runs:
             summ[name] = summarise(runs, name)
             summ[name]["_runs"] = runs

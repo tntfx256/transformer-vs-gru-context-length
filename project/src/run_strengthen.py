@@ -1,13 +1,16 @@
 """Experiments added after the course report to answer reviewer objections (November 2026).
 
   sweep  : PTB, L_train = 128, seed 42. Learning rate {3e-4, 1e-3, 3e-3} x dropout {0.2, 0.4}
-           for every model, trained to convergence (plateau schedule below). Selects one
-           (lr, dropout) per model on validation perplexity. Seed 42 is not reused afterwards.
+           for every model, trained to convergence (plateau schedule below), then extended on
+           lr {1e-4..3e-2} x dropout {0, 0.2, 0.4, 0.6} until no neighbour of the best setting is
+           unevaluated. Selects one (lr, dropout) per model on validation perplexity. Seed 42 is
+           not reused afterwards.
   ptb    : PTB, L_train in {64, 256}, seeds 43/44/45, each model at its selected setting,
            trained to convergence. Test windows 64..1024 plus the per-position loss over
            1,024-token windows.
   wt103  : WikiText-103 with a 9,998-entry BPE vocabulary (prepare_wt103.py), L_train in
-           {64, 256}, seeds 43/44/45, fixed 6,000 steps (under one pass over the training text).
+           {64, 256}, seeds 43/44/45, fixed 6,000 steps (under one pass over the training text),
+           PTB-selected learning rate, dropout 0.
 
 Training to convergence: 4,096 tokens per step, AdamW, linear warm-up over 200 steps, then a
 constant learning rate that is halved whenever validation perplexity (checked every 250 steps)
@@ -183,26 +186,46 @@ def summary_line(r):
             f"time={r['train_time_sec']:.0f}s")
 
 
+LR_GRID = [1e-4, 3e-4, 1e-3, 3e-3, 1e-2, 3e-2]
+DO_GRID = [0.0, 0.2, 0.4, 0.6]
+
+
 def run_sweep(archs):
+    """Initial grid lr {3e-4, 1e-3, 3e-3} x dropout {0.2, 0.4}; then, while the best setting has an
+    unevaluated neighbour on LR_GRID x DO_GRID (one step in lr, dropout or both), evaluate those
+    neighbours, so the selected setting is never on the edge of what was searched."""
     path = RESULTS / "strengthen_sweep_ptb.json"
     vocab, tr, va, te = load_corpus(PROJECT / "data", "ptb")
     runs = load_runs(path)
-    done = {(r["arch"], r["lr"], r["dropout"]) for r in runs}
+
+    def run(arch, lr, dropout):
+        r = train(arch, len(vocab), tr, va, te, 128, lr, dropout, 42, full_eval=False)
+        runs.append(r)
+        save_runs(path, {"dataset": "ptb", "train_len": 128, "seed": 42, "tokens_per_step": TOKENS_PER_STEP}, runs)
+        log("[sweep] " + summary_line(r))
+
     for arch in archs:
+        done = lambda: {(r["lr"], r["dropout"]) for r in runs if r["arch"] == arch}
         for dropout in (0.2, 0.4):
             for lr in (3e-4, 1e-3, 3e-3):
-                if (arch, lr, dropout) in done:
-                    continue
-                r = train(arch, len(vocab), tr, va, te, 128, lr, dropout, 42, full_eval=False)
-                runs.append(r)
-                save_runs(path, {"dataset": "ptb", "train_len": 128, "seed": 42, "tokens_per_step": TOKENS_PER_STEP}, runs)
-                log("[sweep] " + summary_line(r))
+                if (lr, dropout) not in done():
+                    run(arch, lr, dropout)
+        while True:
+            b = min((r for r in runs if r["arch"] == arch), key=lambda r: r["best_val_ppl"])
+            i, j = LR_GRID.index(b["lr"]), DO_GRID.index(b["dropout"])
+            todo = [(LR_GRID[a], DO_GRID[c]) for a in (i - 1, i, i + 1) for c in (j - 1, j, j + 1)
+                    if 0 <= a < len(LR_GRID) and 0 <= c < len(DO_GRID) and (LR_GRID[a], DO_GRID[c]) not in done()]
+            if not todo:
+                break
+            for lr, dropout in todo:
+                run(arch, lr, dropout)
 
 
 def selected(arch) -> tuple[float, float]:
     runs = [r for r in load_runs(RESULTS / "strengthen_sweep_ptb.json") if r["arch"] == arch]
     if len(runs) < 6:
         raise RuntimeError(f"sweep incomplete for {arch}: {len(runs)}/6")
+    # every neighbour of the selected setting must have been evaluated (run_sweep guarantees it)
     b = min(runs, key=lambda r: r["best_val_ppl"])
     return b["lr"], b["dropout"]
 
@@ -211,12 +234,14 @@ def run_ptb(archs, seeds, lens):
     path = RESULTS / "strengthen_ptb.json"
     vocab, tr, va, te = load_corpus(PROJECT / "data", "ptb")
     runs = load_runs(path)
-    done = {(r["arch"], r["train_len"], r["seed"]) for r in runs}
+    # a run counts as done only at the currently selected (lr, dropout); runs at an earlier selection stay in
+    # the file and are ignored by analyze_strengthen.py
+    done = {(r["arch"], r["train_len"], r["seed"], r["lr"], r["dropout"]) for r in runs}
     for L in lens:
         for arch in archs:
             lr, do = selected(arch)
             for s in seeds:
-                if (arch, L, s) in done:
+                if (arch, L, s, lr, do) in done:
                     continue
                 r = train(arch, len(vocab), tr, va, te, L, lr, do, s, save_as=f"ptb_{arch}_L{L}_s{s}")
                 runs.append(r)
@@ -233,7 +258,9 @@ def run_wt103(archs, seeds, lens, steps):
     done = {(r["arch"], r["train_len"], r["seed"]) for r in runs}
     for L in lens:
         for arch in archs:
-            lr, do = selected(arch)
+            # WikiText-103 rule, fixed before any WikiText-103 run: the PTB-selected learning rate and no
+            # dropout, since 6,000 steps cover under a fifth of one pass and no text is seen twice
+            lr, do = selected(arch)[0], 0.0
             for s in seeds:
                 if (arch, L, s) in done:
                     continue
