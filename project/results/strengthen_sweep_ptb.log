@@ -1,0 +1,127 @@
+18:07:55 [sweep] gru_2l    L=128 seed=42 lr=3e-04 do=0.2 steps=8500 best@7750 (plateau) val=109.25 test@L=nan test@1024=nan time=887s
+18:15:33 [sweep] gru_2l    L=128 seed=42 lr=1e-03 do=0.2 steps=3500 best@2750 (plateau) val=107.93 test@L=nan test@1024=nan time=458s
+18:22:13 [sweep] gru_2l    L=128 seed=42 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=103.63 test@L=nan test@1024=nan time=399s
+18:54:52 [sweep] gru_2l    L=128 seed=42 lr=3e-04 do=0.4 steps=12000 best@11750 (max_steps) val=104.75 test@L=nan test@1024=nan time=1959s
+19:11:03 [sweep] gru_2l    L=128 seed=42 lr=1e-03 do=0.4 steps=7500 best@6750 (plateau) val=98.60 test@L=nan test@1024=nan time=971s
+19:28:55 [sweep] gru_2l    L=128 seed=42 lr=3e-03 do=0.4 steps=7250 best@6500 (plateau) val=93.29 test@L=nan test@1024=nan time=1071s
+19:53:32 [sweep] gru_2l_nd L=128 seed=42 lr=3e-04 do=0.2 steps=7000 best@6250 (plateau) val=109.53 test@L=nan test@1024=nan time=1477s
+20:01:44 [sweep] gru_2l_nd L=128 seed=42 lr=1e-03 do=0.2 steps=3000 best@2250 (plateau) val=107.48 test@L=nan test@1024=nan time=491s
+20:13:05 [sweep] gru_2l_nd L=128 seed=42 lr=3e-03 do=0.2 steps=2500 best@1750 (plateau) val=107.85 test@L=nan test@1024=nan time=681s
+20:39:54 [sweep] gru_2l_nd L=128 seed=42 lr=3e-04 do=0.4 steps=11250 best@10500 (plateau) val=103.25 test@L=nan test@1024=nan time=1609s
+20:50:14 [sweep] gru_2l_nd L=128 seed=42 lr=1e-03 do=0.4 steps=4750 best@4000 (plateau) val=101.00 test@L=nan test@1024=nan time=620s
+20:57:17 [sweep] gru_2l_nd L=128 seed=42 lr=3e-03 do=0.4 steps=4000 best@3250 (plateau) val=100.03 test@L=nan test@1024=nan time=422s
+21:04:29 [sweep] gru_1l    L=128 seed=42 lr=3e-04 do=0.2 steps=5500 best@4750 (plateau) val=107.11 test@L=nan test@1024=nan time=432s
+21:08:49 [sweep] gru_1l    L=128 seed=42 lr=1e-03 do=0.2 steps=3000 best@2250 (plateau) val=104.27 test@L=nan test@1024=nan time=260s
+21:11:40 [sweep] gru_1l    L=128 seed=42 lr=3e-03 do=0.2 steps=2000 best@1250 (plateau) val=104.99 test@L=nan test@1024=nan time=171s
+21:27:03 [sweep] gru_1l    L=128 seed=42 lr=3e-04 do=0.4 steps=10750 best@10000 (plateau) val=102.06 test@L=nan test@1024=nan time=923s
+21:33:04 [sweep] gru_1l    L=128 seed=42 lr=1e-03 do=0.4 steps=5000 best@4250 (plateau) val=98.23 test@L=nan test@1024=nan time=361s
+21:38:24 [sweep] gru_1l    L=128 seed=42 lr=3e-03 do=0.4 steps=4000 best@3250 (plateau) val=98.67 test@L=nan test@1024=nan time=320s
+21:43:09 [sweep] tf_sin    L=128 seed=42 lr=3e-04 do=0.2 steps=7000 best@6250 (plateau) val=113.85 test@L=nan test@1024=nan time=285s
+21:46:24 [sweep] tf_sin    L=128 seed=42 lr=1e-03 do=0.2 steps=4250 best@3500 (plateau) val=112.49 test@L=nan test@1024=nan time=195s
+21:48:57 [sweep] tf_sin    L=128 seed=42 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=116.98 test@L=nan test@1024=nan time=153s
+22:00:52 [sweep] tf_sin    L=128 seed=42 lr=3e-04 do=0.4 steps=10250 best@9500 (plateau) val=131.79 test@L=nan test@1024=nan time=715s
+22:11:59 [sweep] tf_sin    L=128 seed=42 lr=1e-03 do=0.4 steps=8250 best@7500 (plateau) val=127.93 test@L=nan test@1024=nan time=667s
+22:16:52 [sweep] tf_sin    L=128 seed=42 lr=3e-03 do=0.4 steps=5250 best@4500 (plateau) val=135.44 test@L=nan test@1024=nan time=293s
+22:22:16 [sweep] tf_alibi  L=128 seed=42 lr=3e-04 do=0.2 steps=5500 best@4750 (plateau) val=119.31 test@L=nan test@1024=nan time=323s
+22:27:24 [sweep] tf_alibi  L=128 seed=42 lr=1e-03 do=0.2 steps=3500 best@2750 (plateau) val=115.11 test@L=nan test@1024=nan time=309s
+22:31:57 [sweep] tf_alibi  L=128 seed=42 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=112.31 test@L=nan test@1024=nan time=273s
+22:45:55 [sweep] tf_alibi  L=128 seed=42 lr=3e-04 do=0.4 steps=9750 best@9000 (plateau) val=131.85 test@L=nan test@1024=nan time=837s
+22:53:59 [sweep] tf_alibi  L=128 seed=42 lr=1e-03 do=0.4 steps=7750 best@7000 (plateau) val=127.10 test@L=nan test@1024=nan time=484s
+22:57:53 [sweep] tf_alibi  L=128 seed=42 lr=3e-03 do=0.4 steps=4000 best@3250 (plateau) val=127.03 test@L=nan test@1024=nan time=234s
+23:01:20 [sweep] tf_nope   L=128 seed=42 lr=3e-04 do=0.2 steps=3500 best@2750 (plateau) val=159.53 test@L=nan test@1024=nan time=207s
+23:04:32 [sweep] tf_nope   L=128 seed=42 lr=1e-03 do=0.2 steps=3000 best@2250 (plateau) val=157.05 test@L=nan test@1024=nan time=193s
+23:07:18 [sweep] tf_nope   L=128 seed=42 lr=3e-03 do=0.2 steps=2500 best@1750 (plateau) val=157.07 test@L=nan test@1024=nan time=166s
+23:12:55 [sweep] tf_nope   L=128 seed=42 lr=3e-04 do=0.4 steps=5250 best@4500 (plateau) val=172.30 test@L=nan test@1024=nan time=336s
+23:17:59 [sweep] tf_nope   L=128 seed=42 lr=1e-03 do=0.4 steps=4500 best@3750 (plateau) val=168.14 test@L=nan test@1024=nan time=304s
+23:22:25 [sweep] tf_nope   L=128 seed=42 lr=3e-03 do=0.4 steps=4000 best@3250 (plateau) val=167.69 test@L=nan test@1024=nan time=266s
+23:28:59 [sweep] tf_rope   L=128 seed=42 lr=3e-04 do=0.2 steps=5500 best@4750 (plateau) val=112.86 test@L=nan test@1024=nan time=393s
+23:33:32 [sweep] tf_rope   L=128 seed=42 lr=1e-03 do=0.2 steps=3500 best@2750 (plateau) val=107.66 test@L=nan test@1024=nan time=273s
+23:36:57 [sweep] tf_rope   L=128 seed=42 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=105.86 test@L=nan test@1024=nan time=205s
+23:51:17 [sweep] tf_rope   L=128 seed=42 lr=3e-04 do=0.4 steps=11500 best@10750 (plateau) val=120.58 test@L=nan test@1024=nan time=860s
+23:59:03 [sweep] tf_rope   L=128 seed=42 lr=1e-03 do=0.4 steps=5250 best@4500 (plateau) val=117.41 test@L=nan test@1024=nan time=466s
+00:06:10 [sweep] tf_rope   L=128 seed=42 lr=3e-03 do=0.4 steps=5250 best@4500 (plateau) val=114.95 test@L=nan test@1024=nan time=426s
+00:15:59 [ptb] gru_2l    L= 64 seed=43 lr=3e-03 do=0.4 steps=5250 best@4500 (plateau) val=99.15 test@L=93.05 test@1024=87.92 time=575s
+00:30:45 [ptb] gru_2l    L= 64 seed=44 lr=3e-03 do=0.4 steps=7500 best@6750 (plateau) val=96.46 test@L=90.03 test@1024=84.82 time=881s
+00:43:11 [ptb] gru_2l    L= 64 seed=45 lr=3e-03 do=0.4 steps=7750 best@7000 (plateau) val=96.81 test@L=91.01 test@1024=86.02 time=742s
+00:48:24 [ptb] gru_2l_nd L= 64 seed=43 lr=3e-03 do=0.4 steps=3750 best@3000 (plateau) val=103.62 test@L=97.70 test@1024=92.42 time=308s
+00:54:10 [ptb] gru_2l_nd L= 64 seed=44 lr=3e-03 do=0.4 steps=4250 best@3500 (plateau) val=105.19 test@L=98.37 test@1024=92.93 time=343s
+00:59:41 [ptb] gru_2l_nd L= 64 seed=45 lr=3e-03 do=0.4 steps=4000 best@3250 (plateau) val=104.54 test@L=98.22 test@1024=92.93 time=327s
+01:06:13 [ptb] gru_1l    L= 64 seed=43 lr=1e-03 do=0.4 steps=5250 best@4500 (plateau) val=101.68 test@L=95.29 test@1024=90.17 time=388s
+01:12:01 [ptb] gru_1l    L= 64 seed=44 lr=1e-03 do=0.4 steps=4750 best@4000 (plateau) val=102.27 test@L=95.37 test@1024=90.14 time=345s
+01:18:35 [ptb] gru_1l    L= 64 seed=45 lr=1e-03 do=0.4 steps=5500 best@4750 (plateau) val=101.76 test@L=95.35 test@1024=90.15 time=391s
+01:22:50 [ptb] tf_sin    L= 64 seed=43 lr=1e-03 do=0.2 steps=4500 best@3750 (plateau) val=113.01 test@L=104.01 test@1024=254.39 time=252s
+01:26:22 [ptb] tf_sin    L= 64 seed=44 lr=1e-03 do=0.2 steps=4000 best@3250 (plateau) val=112.50 test@L=103.48 test@1024=276.54 time=210s
+01:30:34 [ptb] tf_sin    L= 64 seed=45 lr=1e-03 do=0.2 steps=4500 best@3750 (plateau) val=113.04 test@L=103.96 test@1024=260.19 time=250s
+01:33:08 [ptb] tf_alibi  L= 64 seed=43 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=115.62 test@L=106.05 test@1024=99.16 time=152s
+01:35:48 [ptb] tf_alibi  L= 64 seed=44 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=116.81 test@L=108.14 test@1024=100.85 time=158s
+01:38:29 [ptb] tf_alibi  L= 64 seed=45 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=117.92 test@L=110.08 test@1024=103.33 time=158s
+01:41:16 [ptb] tf_nope   L= 64 seed=43 lr=1e-03 do=0.2 steps=3000 best@2250 (plateau) val=147.69 test@L=136.21 test@1024=172.71 time=166s
+01:43:58 [ptb] tf_nope   L= 64 seed=44 lr=1e-03 do=0.2 steps=2750 best@2000 (plateau) val=146.62 test@L=135.23 test@1024=170.01 time=159s
+01:46:43 [ptb] tf_nope   L= 64 seed=45 lr=1e-03 do=0.2 steps=3000 best@2250 (plateau) val=147.90 test@L=135.86 test@1024=173.45 time=163s
+01:49:18 [ptb] tf_rope   L= 64 seed=43 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=106.25 test@L=98.27 test@1024=184.90 time=153s
+01:51:47 [ptb] tf_rope   L= 64 seed=44 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=109.29 test@L=100.58 test@1024=180.72 time=146s
+01:54:45 [ptb] tf_rope   L= 64 seed=45 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=108.07 test@L=100.72 test@1024=167.80 time=176s
+02:25:56 [ptb] gru_2l    L=256 seed=43 lr=3e-03 do=0.4 steps=10250 best@9500 (plateau) val=91.03 test@L=84.85 test@1024=83.29 time=1868s
+02:53:25 [ptb] gru_2l    L=256 seed=44 lr=3e-03 do=0.4 steps=9250 best@8500 (plateau) val=91.15 test@L=85.18 test@1024=83.68 time=1645s
+03:16:05 [ptb] gru_2l    L=256 seed=45 lr=3e-03 do=0.4 steps=7750 best@7000 (plateau) val=91.29 test@L=85.25 test@1024=83.67 time=1357s
+03:27:51 [ptb] gru_2l_nd L=256 seed=43 lr=3e-03 do=0.4 steps=4000 best@3250 (plateau) val=98.94 test@L=92.60 test@1024=90.99 time=704s
+03:40:51 [ptb] gru_2l_nd L=256 seed=44 lr=3e-03 do=0.4 steps=4500 best@3750 (plateau) val=99.34 test@L=93.06 test@1024=91.48 time=777s
+03:53:27 [ptb] gru_2l_nd L=256 seed=45 lr=3e-03 do=0.4 steps=4250 best@3500 (plateau) val=98.46 test@L=92.57 test@1024=90.95 time=752s
+04:03:35 [ptb] gru_1l    L=256 seed=43 lr=1e-03 do=0.4 steps=5250 best@4500 (plateau) val=97.35 test@L=90.72 test@1024=89.10 time=606s
+04:13:42 [ptb] gru_1l    L=256 seed=44 lr=1e-03 do=0.4 steps=5000 best@4250 (plateau) val=96.63 test@L=89.86 test@1024=88.30 time=604s
+04:24:29 [ptb] gru_1l    L=256 seed=45 lr=1e-03 do=0.4 steps=5250 best@4500 (plateau) val=96.13 test@L=90.08 test@1024=88.57 time=644s
+04:29:02 [ptb] tf_sin    L=256 seed=43 lr=1e-03 do=0.2 steps=4500 best@3750 (plateau) val=115.03 test@L=106.37 test@1024=207.06 time=271s
+04:33:30 [ptb] tf_sin    L=256 seed=44 lr=1e-03 do=0.2 steps=4500 best@3750 (plateau) val=114.18 test@L=105.67 test@1024=209.37 time=266s
+04:38:02 [ptb] tf_sin    L=256 seed=45 lr=1e-03 do=0.2 steps=4250 best@3500 (plateau) val=115.74 test@L=107.24 test@1024=205.18 time=269s
+04:40:44 [ptb] tf_alibi  L=256 seed=43 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=110.17 test@L=101.64 test@1024=99.02 time=161s
+04:43:30 [ptb] tf_alibi  L=256 seed=44 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=109.20 test@L=101.12 test@1024=98.48 time=163s
+04:46:54 [ptb] tf_alibi  L=256 seed=45 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=109.27 test@L=101.71 test@1024=99.26 time=201s
+04:49:31 [ptb] tf_nope   L=256 seed=43 lr=1e-03 do=0.2 steps=2500 best@1750 (plateau) val=161.68 test@L=149.10 test@1024=164.56 time=155s
+04:52:22 [ptb] tf_nope   L=256 seed=44 lr=1e-03 do=0.2 steps=2750 best@2000 (plateau) val=163.57 test@L=149.91 test@1024=166.49 time=168s
+04:54:41 [ptb] tf_nope   L=256 seed=45 lr=1e-03 do=0.2 steps=2500 best@1750 (plateau) val=161.41 test@L=148.70 test@1024=164.88 time=138s
+04:57:09 [ptb] tf_rope   L=256 seed=43 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=103.82 test@L=96.74 test@1024=134.39 time=146s
+05:00:13 [ptb] tf_rope   L=256 seed=44 lr=3e-03 do=0.2 steps=3000 best@2250 (plateau) val=103.31 test@L=95.18 test@1024=134.88 time=181s
+05:02:55 [ptb] tf_rope   L=256 seed=45 lr=3e-03 do=0.2 steps=2750 best@2000 (plateau) val=103.14 test@L=96.21 test@1024=141.50 time=161s
+05:27:53 [sweep] gru_2l    L=128 seed=42 lr=1e-03 do=0.6 steps=12000 best@11250 (plateau) val=105.89 test@L=nan test@1024=nan time=1179s
+05:48:15 [sweep] gru_2l    L=128 seed=42 lr=3e-03 do=0.6 steps=12000 best@12000 (max_steps) val=105.76 test@L=nan test@1024=nan time=1222s
+06:07:26 [sweep] gru_2l    L=128 seed=42 lr=1e-02 do=0.2 steps=12000 best@11250 (plateau) val=111.96 test@L=nan test@1024=nan time=1151s
+06:10:39 [sweep] gru_2l    L=128 seed=42 lr=1e-02 do=0.4 steps=1500 best@750 (plateau) val=183.23 test@L=nan test@1024=nan time=193s
+06:13:25 [sweep] gru_2l    L=128 seed=42 lr=1e-02 do=0.6 steps=1500 best@750 (plateau) val=223.20 test@L=nan test@1024=nan time=166s
+06:26:33 [sweep] gru_2l_nd L=128 seed=42 lr=1e-03 do=0.6 steps=7500 best@6750 (plateau) val=102.27 test@L=nan test@1024=nan time=788s
+06:45:27 [sweep] gru_2l_nd L=128 seed=42 lr=3e-03 do=0.6 steps=10750 best@10000 (plateau) val=98.57 test@L=nan test@1024=nan time=1134s
+06:47:35 [sweep] gru_2l_nd L=128 seed=42 lr=1e-02 do=0.2 steps=1250 best@500 (plateau) val=154.26 test@L=nan test@1024=nan time=127s
+06:49:41 [sweep] gru_2l_nd L=128 seed=42 lr=1e-02 do=0.4 steps=1250 best@500 (plateau) val=164.72 test@L=nan test@1024=nan time=126s
+06:51:46 [sweep] gru_2l_nd L=128 seed=42 lr=1e-02 do=0.6 steps=1250 best@500 (plateau) val=193.30 test@L=nan test@1024=nan time=125s
+07:09:26 [sweep] gru_1l    L=128 seed=42 lr=3e-04 do=0.6 steps=12000 best@12000 (max_steps) val=105.31 test@L=nan test@1024=nan time=1060s
+07:23:24 [sweep] gru_1l    L=128 seed=42 lr=1e-03 do=0.6 steps=8750 best@8000 (plateau) val=101.75 test@L=nan test@1024=nan time=838s
+07:37:37 [sweep] gru_1l    L=128 seed=42 lr=3e-03 do=0.6 steps=10500 best@9750 (plateau) val=97.42 test@L=nan test@1024=nan time=853s
+07:39:17 [sweep] gru_1l    L=128 seed=42 lr=1e-02 do=0.4 steps=1250 best@500 (plateau) val=147.50 test@L=nan test@1024=nan time=99s
+07:40:58 [sweep] gru_1l    L=128 seed=42 lr=1e-02 do=0.6 steps=1250 best@500 (plateau) val=179.10 test@L=nan test@1024=nan time=102s
+07:42:54 [sweep] tf_sin    L=128 seed=42 lr=3e-04 do=0.0 steps=2500 best@1750 (plateau) val=131.35 test@L=nan test@1024=nan time=115s
+07:44:10 [sweep] tf_sin    L=128 seed=42 lr=1e-03 do=0.0 steps=1750 best@1000 (plateau) val=118.60 test@L=nan test@1024=nan time=76s
+07:45:25 [sweep] tf_sin    L=128 seed=42 lr=3e-03 do=0.0 steps=1750 best@1000 (plateau) val=126.24 test@L=nan test@1024=nan time=75s
+07:46:40 [sweep] tf_alibi  L=128 seed=42 lr=1e-03 do=0.0 steps=1750 best@1000 (plateau) val=119.20 test@L=nan test@1024=nan time=75s
+07:47:44 [sweep] tf_alibi  L=128 seed=42 lr=3e-03 do=0.0 steps=1500 best@750 (plateau) val=123.54 test@L=nan test@1024=nan time=64s
+07:49:11 [sweep] tf_alibi  L=128 seed=42 lr=1e-02 do=0.0 steps=2000 best@1250 (plateau) val=122.00 test@L=nan test@1024=nan time=87s
+07:51:30 [sweep] tf_alibi  L=128 seed=42 lr=1e-02 do=0.2 steps=3000 best@2250 (plateau) val=114.99 test@L=nan test@1024=nan time=139s
+07:56:39 [sweep] tf_alibi  L=128 seed=42 lr=1e-02 do=0.4 steps=5250 best@4500 (plateau) val=127.20 test@L=nan test@1024=nan time=309s
+07:58:30 [sweep] tf_nope   L=128 seed=42 lr=3e-04 do=0.0 steps=2000 best@1250 (plateau) val=171.91 test@L=nan test@1024=nan time=111s
+07:59:35 [sweep] tf_nope   L=128 seed=42 lr=1e-03 do=0.0 steps=1500 best@750 (plateau) val=157.13 test@L=nan test@1024=nan time=65s
+08:00:36 [sweep] tf_nope   L=128 seed=42 lr=3e-03 do=0.0 steps=1500 best@750 (plateau) val=165.20 test@L=nan test@1024=nan time=61s
+08:01:56 [sweep] tf_rope   L=128 seed=42 lr=1e-03 do=0.0 steps=1750 best@1000 (plateau) val=114.84 test@L=nan test@1024=nan time=79s
+08:03:05 [sweep] tf_rope   L=128 seed=42 lr=3e-03 do=0.0 steps=1500 best@750 (plateau) val=117.36 test@L=nan test@1024=nan time=70s
+08:04:51 [sweep] tf_rope   L=128 seed=42 lr=1e-02 do=0.0 steps=2250 best@1500 (plateau) val=118.01 test@L=nan test@1024=nan time=106s
+08:07:59 [sweep] tf_rope   L=128 seed=42 lr=1e-02 do=0.2 steps=4000 best@3250 (plateau) val=111.82 test@L=nan test@1024=nan time=188s
+08:12:46 [sweep] tf_rope   L=128 seed=42 lr=1e-02 do=0.4 steps=6000 best@5250 (plateau) val=123.64 test@L=nan test@1024=nan time=286s
+08:23:24 [ptb] gru_2l_nd L= 64 seed=43 lr=3e-03 do=0.6 steps=8750 best@8000 (plateau) val=103.59 test@L=98.65 test@1024=93.66 time=628s
+08:34:20 [ptb] gru_2l_nd L= 64 seed=44 lr=3e-03 do=0.6 steps=9250 best@8500 (plateau) val=102.91 test@L=97.57 test@1024=92.62 time=653s
+08:51:13 [ptb] gru_2l_nd L= 64 seed=45 lr=3e-03 do=0.6 steps=12000 best@11250 (plateau) val=101.88 test@L=96.44 test@1024=91.69 time=1010s
+09:00:00 [ptb] gru_1l    L= 64 seed=43 lr=3e-03 do=0.6 steps=7750 best@7000 (plateau) val=102.72 test@L=97.74 test@1024=92.66 time=524s
+09:08:42 [ptb] gru_1l    L= 64 seed=44 lr=3e-03 do=0.6 steps=7750 best@7000 (plateau) val=100.98 test@L=95.96 test@1024=90.72 time=519s
+09:19:02 [ptb] gru_1l    L= 64 seed=45 lr=3e-03 do=0.6 steps=9250 best@8500 (plateau) val=101.44 test@L=95.69 test@1024=90.43 time=618s
+09:52:13 [ptb] gru_2l_nd L=256 seed=43 lr=3e-03 do=0.6 steps=10500 best@9750 (plateau) val=94.81 test@L=90.83 test@1024=89.33 time=1987s
+10:25:03 [ptb] gru_2l_nd L=256 seed=44 lr=3e-03 do=0.6 steps=9500 best@8750 (plateau) val=98.03 test@L=92.92 test@1024=91.35 time=1956s
+10:53:48 [ptb] gru_2l_nd L=256 seed=45 lr=3e-03 do=0.6 steps=9500 best@8750 (plateau) val=95.57 test@L=91.13 test@1024=89.60 time=1722s
+11:22:18 [ptb] gru_1l    L=256 seed=43 lr=3e-03 do=0.6 steps=12000 best@11500 (max_steps) val=92.51 test@L=87.97 test@1024=86.39 time=1708s
+11:47:56 [ptb] gru_1l    L=256 seed=44 lr=3e-03 do=0.6 steps=9500 best@8750 (plateau) val=96.36 test@L=92.04 test@1024=90.54 time=1534s
+12:19:59 [ptb] gru_1l    L=256 seed=45 lr=3e-03 do=0.6 steps=9750 best@9000 (plateau) val=93.68 test@L=89.34 test@1024=87.77 time=1920s

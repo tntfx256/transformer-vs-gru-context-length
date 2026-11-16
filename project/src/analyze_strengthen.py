@@ -139,7 +139,7 @@ def tables(summ, sweep, old):
         T.append("\nCell: best validation perplexity; * = stopped at the step limit or diverged, not at a plateau; — = not run.\n")
     for name, s in summ.items():
         lens = sorted({int(k.split("|")[1]) for k in s["test_ppl"]})
-        T.append(f"### {name}: test perplexity (mean ± SD over 3 seeds), converged runs\n")
+        T.append(f"### {name}: test perplexity (mean ± SD over 3 seeds)" + (", converged runs" if name == "PTB" else ", 6,000 steps") + "\n")
         T.append("| Model | Train L | " + " | ".join(f"Test {le}" for le in EVAL_LENS) + " | Beyond L vs last half of L |")
         T.append("|---|---:|" + "---:|" * (len(EVAL_LENS) + 1))
         for L in lens:
@@ -201,6 +201,32 @@ def tables(summ, sweep, old):
     return "\n".join(T) + "\n"
 
 
+def fig_budget(summ, old, path):
+    """Test perplexity at the training length relative to GRU-2L, same model set, under three regimes."""
+    import numpy as np
+    archs = ["gru_1l", "tf_sin", "tf_alibi"]
+    regimes = []
+    if old:
+        regimes.append(("PTB, 800 steps", lambda a, L: old["ptb"]["test_ppl"][f"{a}|{L}|{L}"]["mean"]))
+    for n, lab in (("PTB", "PTB, converged"), ("WikiText-103 (BPE)", "WikiText-103, 6,000 steps")):
+        if n in summ:
+            regimes.append((lab, lambda a, L, n=n: summ[n]["test_ppl"][f"{a}|{L}|{L}"]["mean"]))
+    fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.4), sharey=True)
+    w = 0.8 / len(archs)
+    for ax, L in zip(axes, (64, 256)):
+        for i, a in enumerate(archs):
+            ys = [100 * (f(a, L) / f("gru_2l", L) - 1) for _, f in regimes]
+            ax.bar(np.arange(len(regimes)) + (i - 1) * w, ys, w, color=COLORS[a], label=SHORT[a])
+        ax.axhline(0, color="#16a34a", lw=1.4)
+        ax.set_xticks(range(len(regimes)), [r[0].replace(", ", ",\n") for r in regimes], fontsize=8.5)
+        ax.set_title(f"Trained and tested on {L}-token windows", fontsize=10)
+    axes[0].set_ylabel("Test perplexity vs GRU-2L (%)")
+    axes[0].legend(frameon=False, fontsize=8.5)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
+
+
 def fig_positions(s, L, path, title):
     fig, ax = plt.subplots(figsize=(6.4, 4.0))
     import numpy as np
@@ -254,7 +280,8 @@ def main():
         tag = "ptb" if n == "PTB" else "wt103"
         for L in (64, 256):
             if any(k.endswith(f"|{L}") for k in s["buckets"]):
-                fig_positions(s, L, FIG / f"s_{tag}_positions_L{L}.png", f"{n}, trained on {L}-token windows (converged)")
+                fig_positions(s, L, FIG / f"s_{tag}_positions_L{L}.png", f"{n}, trained on {L}-token windows" + (" (converged)" if n == "PTB" else " (6,000 steps)"))
+    fig_budget(summ, old, FIG / "s_budget.png")
     out = {n: {k: v for k, v in s.items() if k != "_runs"} for n, s in summ.items()}
     out["sweep"] = [{k: r[k] for k in ("arch", "lr", "dropout", "best_val_ppl", "best_step", "steps", "stop_reason", "train_time_sec")} for r in sweep]
     out["holm_family_size"] = len(pv)

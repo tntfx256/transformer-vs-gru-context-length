@@ -1,0 +1,30 @@
+12:32:08 [wt103] gru_2l    L= 64 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=72.36 test@L=73.84 test@1024=67.88 time=700s
+12:43:02 [wt103] gru_2l    L= 64 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=71.92 test@L=73.45 test@1024=67.37 time=636s
+12:52:34 [wt103] gru_2l    L= 64 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=71.84 test@L=73.73 test@1024=67.60 time=555s
+13:01:33 [wt103] gru_1l    L= 64 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=67.73 test@L=69.73 test@1024=63.75 time=527s
+13:10:13 [wt103] gru_1l    L= 64 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=67.81 test@L=69.43 test@1024=63.58 time=506s
+13:18:51 [wt103] gru_1l    L= 64 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=68.16 test@L=69.85 test@1024=63.94 time=508s
+13:24:14 [wt103] tf_sin    L= 64 seed=43 lr=1e-03 do=0.0 steps=6000 best@6000 (max_steps) val=71.67 test@L=71.69 test@1024=320.58 time=315s
+13:29:20 [wt103] tf_sin    L= 64 seed=44 lr=1e-03 do=0.0 steps=6000 best@6000 (max_steps) val=71.32 test@L=71.64 test@1024=342.95 time=297s
+13:35:28 [wt103] tf_sin    L= 64 seed=45 lr=1e-03 do=0.0 steps=6000 best@6000 (max_steps) val=71.41 test@L=71.07 test@1024=343.49 time=360s
+13:41:23 [wt103] tf_alibi  L= 64 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=70.08 test@L=70.50 test@1024=62.40 time=345s
+13:47:14 [wt103] tf_alibi  L= 64 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=69.21 test@L=69.69 test@1024=60.22 time=342s
+13:53:22 [wt103] tf_alibi  L= 64 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=69.84 test@L=70.45 test@1024=61.41 time=358s
+14:00:03 [wt103] tf_rope   L= 64 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=67.21 test@L=68.20 test@1024=134.17 time=392s
+14:06:06 [wt103] tf_rope   L= 64 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=66.47 test@L=67.07 test@1024=137.28 time=353s
+14:12:37 [wt103] tf_rope   L= 64 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=67.32 test@L=68.38 test@1024=168.35 time=381s
+14:48:04 [wt103] gru_2l    L=256 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=68.59 test@L=70.17 test@1024=68.48 time=2110s
+15:20:16 [wt103] gru_2l    L=256 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=68.44 test@L=69.79 test@1024=68.08 time=1914s
+15:52:11 [wt103] gru_2l    L=256 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=68.64 test@L=70.23 test@1024=68.51 time=1896s
+16:14:47 [wt103] gru_1l    L=256 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=63.79 test@L=65.50 test@1024=63.83 time=1345s
+16:35:15 [wt103] gru_1l    L=256 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=63.91 test@L=65.58 test@1024=63.87 time=1216s
+16:55:27 [wt103] gru_1l    L=256 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=64.34 test@L=65.78 test@1024=64.08 time=1201s
+17:01:27 [wt103] tf_sin    L=256 seed=43 lr=1e-03 do=0.0 steps=6000 best@6000 (max_steps) val=62.90 test@L=61.43 test@1024=172.93 time=351s
+17:08:12 [wt103] tf_sin    L=256 seed=44 lr=1e-03 do=0.0 steps=6000 best@6000 (max_steps) val=63.73 test@L=61.82 test@1024=174.20 time=396s
+17:14:11 [wt103] tf_sin    L=256 seed=45 lr=1e-03 do=0.0 steps=6000 best@6000 (max_steps) val=63.21 test@L=61.52 test@1024=175.06 time=349s
+17:20:20 [wt103] tf_alibi  L=256 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=59.20 test@L=57.95 test@1024=52.18 time=361s
+17:26:19 [wt103] tf_alibi  L=256 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=59.17 test@L=58.04 test@1024=52.35 time=351s
+17:32:18 [wt103] tf_alibi  L=256 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=59.66 test@L=58.34 test@1024=52.75 time=350s
+17:38:32 [wt103] tf_rope   L=256 seed=43 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=55.88 test@L=55.15 test@1024=70.05 time=365s
+17:45:13 [wt103] tf_rope   L=256 seed=44 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=56.04 test@L=54.91 test@1024=79.45 time=391s
+17:51:18 [wt103] tf_rope   L=256 seed=45 lr=3e-03 do=0.0 steps=6000 best@6000 (max_steps) val=61.40 test@L=62.07 test@1024=85.58 time=357s
