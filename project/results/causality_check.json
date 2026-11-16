@@ -1,0 +1,9 @@
+{
+  "gru_2l": 0.0,
+  "gru_2l_nd": 0.0,
+  "gru_1l": 0.0,
+  "tf_sin": 0.0,
+  "tf_alibi": 0.0,
+  "tf_nope": 0.0,
+  "tf_rope": 0.0
+}

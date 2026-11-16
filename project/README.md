@@ -125,9 +125,10 @@ Added after the course report: training to convergence, a learning-rate × dropo
 
 ```bash
 .venv/bin/python src/prepare_wt103.py          # download WikiText-103 (raw) from Hugging Face, train BPE-9,998 -> data/wt103_bpe/
-.venv/bin/python -u src/run_strengthen.py sweep  # PTB, L=128, seed 42: lr {3e-4,1e-3,3e-3} x dropout {0.2,0.4}, 7 models -> results/strengthen_sweep_ptb.json
+.venv/bin/python -u src/run_strengthen.py sweep  # PTB, L=128, seed 42: lr {3e-4,1e-3,3e-3} x dropout {0.2,0.4}, then neighbours of the best on lr {1e-4..3e-2} x dropout {0,0.2,0.4,0.6} until none is untried -> results/strengthen_sweep_ptb.json
 .venv/bin/python -u src/run_strengthen.py ptb    # PTB, L in {64,256}, seeds 43-45, selected setting per model -> results/strengthen_ptb.json, checkpoints/
-.venv/bin/python -u src/run_strengthen.py wt103 --archs gru_2l gru_1l tf_sin tf_alibi tf_rope  # 6,000 steps -> results/strengthen_wt103.json
+.venv/bin/python -u src/run_strengthen.py wt103 --archs gru_2l gru_1l tf_sin tf_alibi tf_rope  # 6,000 steps, PTB-selected lr, dropout 0 -> results/strengthen_wt103.json
+(cd src && ../.venv/bin/python check_causality.py)  # perturbation test, all 7 models -> results/causality_check.json
 .venv/bin/python src/analyze_strengthen.py     # -> ../paper/data/strengthen_summary.json, strengthen_tables.md, ../paper/figures/s_*.png
 ```
 
